@@ -1,32 +1,44 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace RPG_SAVE_SYSTEM_LAB;
-public class item
+public class Item
 {
-    private string name { get; set; }
-    private int quatitative { get; set; }
-    //public string name { get; set; }
+    private string _name;
+    private int _quantity;
 
-    //public int quatity { get; set; }
-    public bool SetName(string name)
+    public string Name
     {
-
+        get => _name;
+        private set
         {
-            if (string.IsNullOrEmpty(name))
-            {
+            if (string.IsNullOrWhiteSpace(value))
                 throw new ArgumentException("Name cannot be null or empty.");
-            }
-            ;
+            _name = value;
         }
     }
-    public bool SetQuatitative(int quatitative)
+
+    public int Quantity
     {
-        if (quatitative <= 0)
+        get => _quantity;
+        private set
         {
-            throw new ArgumentException("Quatitative cannot be null or empty.");
+            if (value < 0)
+                throw new ArgumentException("Quantity cannot be negative.");
+            _quantity = value;
         }
-        return true;
     }
+
+    public Item(string name, int quantity)
+    {
+        Name = name;
+        Quantity = quantity;
+    }
+
+    public void AddQuantity(int amount)
+    {
+        if (amount < 0) throw new ArgumentException("Amount to add cannot be negative.");
+        Quantity += amount;
+    }
+
+    public override string ToString() => $"{Name} x{Quantity}";
 }
